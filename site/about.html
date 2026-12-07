@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>关于 — 幻作库</title>
   <meta name="description" content="幻作库是一份非官方的第三方中文目录，收录社区用 Claude Fable 5.2 做出的浏览器游戏、3D 场景、网页工具与演示。作品与预览均归原作者所有；本站与 Anthropic、Claude、Fable 及任何官方产品均无关联。">
-  <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="style.css">
   
 </head>
@@ -48,8 +47,11 @@
       </ul>
       <h2>数据与许可</h2>
       <p>条目数据来自社区公开的 CC0 索引。列表结构本身可自由使用；各作品版权仍归原作者。作者若希望下架预览或条目，可通过本仓库 Issue 说明。</p>
+      <h2>线上预览</h2>
+      <p>站点发布在 GitHub Pages 默认地址，未绑定自定义域名：</p>
+      <p><a href="https://xianyu110.github.io/awesome-fable-5.2/">https://xianyu110.github.io/awesome-fable-5.2/</a></p>
       <h2>本地预览</h2>
-      <p>在仓库根目录执行下方命令后，用浏览器打开提示的地址即可（当前未启用 GitHub Pages，也未绑定域名）。</p>
+      <p>在仓库根目录执行下方命令后，用浏览器打开提示的地址即可。</p>
       <pre>python3 scripts/build_site.py
 cd site &amp;&amp; python3 -m http.server 8765</pre>
     </section>
@@ -58,7 +60,7 @@ cd site &amp;&amp; python3 -m http.server 8765</pre>
   <footer class="site-footer">
     <div class="wrap">
       <p>幻作库是非官方第三方中文目录，与 Anthropic、Claude、Fable 无关联。作品与预览版权归原作者。</p>
-      <p>数据来源于社区公开索引（CC0）。本仓库未启用线上发布。</p>
+      <p>数据来源于社区公开索引（CC0）。静态站通过 GitHub Pages 发布，未绑定自定义域名。</p>
     </div>
   </footer>
   <script src="app.js"></script>

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import re
 import shutil
 from collections import Counter
@@ -14,6 +15,19 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "works.json"
 SITE = ROOT / "site"
 ASSETS_SRC = ROOT / "assets"
+
+# GitHub project Pages lives under /awesome-fable-5.2/; local preview uses relative paths.
+SITE_BASE = os.environ.get("SITE_BASE", "").rstrip("/")
+PAGES_URL = "https://xianyu110.github.io/awesome-fable-5.2/"
+
+
+def site_href(path: str, depth: int = 0) -> str:
+    """Internal path. `path` has no leading slash, e.g. style.css or w/slug/index.html."""
+    path = path.lstrip("/")
+    if SITE_BASE:
+        return f"{SITE_BASE}/{path}"
+    return f"{'../' * depth}{path}"
+
 
 SITE_NAME = "幻作库"
 SITE_TAGLINE = "用 Claude Fable 5.2 做出来、能直接打开玩的作品合集"
@@ -124,18 +138,6 @@ def load_works() -> list[dict]:
     return out
 
 
-def nav_html(active: str = "") -> str:
-    items = [("index", "首页", "index.html")]
-    for _k, slug, label, icon in SECTIONS:
-        items.append((slug, f"{icon} {label}", f"{slug}/index.html"))
-    items.append(("about", "关于", "about.html"))
-    parts = []
-    for key, label, href in items:
-        cls = ' class="active"' if key == active else ""
-        parts.append(f'<a href="{href}"{cls}>{esc(label)}</a>')
-    return "\n      ".join(parts)
-
-
 def base_page(
     title: str,
     body: str,
@@ -145,7 +147,6 @@ def base_page(
     depth: int = 0,
     extra_head: str = "",
 ) -> str:
-    prefix = "../" * depth
     desc = strip_links(description) or SITE_INTRO
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -154,14 +155,13 @@ def base_page(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(desc)}">
-  <meta name="robots" content="noindex, nofollow">
-  <link rel="stylesheet" href="{prefix}style.css">
+  <link rel="stylesheet" href="{esc(site_href('style.css', depth))}">
   {extra_head}
 </head>
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="{prefix}index.html">
+      <a class="brand" href="{esc(site_href('index.html', depth))}">
         <span class="brand-mark">幻</span>
         <span class="brand-text">
           <strong>{SITE_NAME}</strong>
@@ -169,7 +169,7 @@ def base_page(
         </span>
       </a>
       <nav class="nav" aria-label="主导航">
-      {nav_html(active).replace('href="', f'href="{prefix}').replace(f'href="{prefix}http', 'href="http')}
+      {nav_html(active, depth)}
       </nav>
     </div>
   </header>
@@ -179,29 +179,40 @@ def base_page(
   <footer class="site-footer">
     <div class="wrap">
       <p>{esc(SITE_NAME)}是非官方第三方中文目录，与 Anthropic、Claude、Fable 无关联。作品与预览版权归原作者。</p>
-      <p>数据来源于社区公开索引（CC0）。本仓库未启用线上发布。</p>
+      <p>数据来源于社区公开索引（CC0）。静态站通过 GitHub Pages 发布，未绑定自定义域名。</p>
     </div>
   </footer>
-  <script src="{prefix}app.js"></script>
+  <script src="{esc(site_href('app.js', depth))}"></script>
 </body>
 </html>
 """
 
 
+def nav_html(active: str = "", depth: int = 0) -> str:
+    items = [("index", "首页", "index.html")]
+    for _k, slug, label, icon in SECTIONS:
+        items.append((slug, f"{icon} {label}", f"{slug}/index.html"))
+    items.append(("about", "关于", "about.html"))
+    parts = []
+    for key, label, href in items:
+        cls = ' class="active"' if key == active else ""
+        parts.append(f'<a href="{esc(site_href(href, depth))}"{cls}>{esc(label)}</a>')
+    return "\n      ".join(parts)
+
+
 def card_html(w: dict, depth: int = 0) -> str:
-    prefix = "../" * depth
-    img = prefix + w["preview"]
-    href = f"{prefix}w/{w['slug']}/index.html"
+    img = site_href(w["preview"], depth)
+    href = site_href(f"w/{w['slug']}/index.html", depth)
     work_link = w["url"] or w["post"] or href
     title_html = (
         f'<a class="card-title" href="{esc(work_link)}" rel="noopener noreferrer" target="_blank">{esc(w["title"])}</a>'
         if (w["url"] or w["post"])
-        else f'<a class="card-title" href="{href}">{esc(w["title"])}</a>'
+        else f'<a class="card-title" href="{esc(href)}">{esc(w["title"])}</a>'
     )
     desc = esc(w["description"]) if w["description"] else ""
     return f"""
 <article class="card" data-q="{esc((w['title'] + ' ' + w['title_en'] + ' ' + w['author'] + ' ' + w['description'] + ' ' + w['section_label']).lower())}">
-  <a class="card-media" href="{href}">
+  <a class="card-media" href="{esc(href)}">
     <img src="{esc(img)}" alt="" loading="lazy" width="480" height="270">
   </a>
   <div class="card-body">
@@ -212,7 +223,7 @@ def card_html(w: dict, depth: int = 0) -> str:
     </div>
     <h3>{title_html}</h3>
     {f'<p class="desc">{desc}</p>' if desc else ''}
-    <a class="more" href="{href}">详情</a>
+    <a class="more" href="{esc(href)}">详情</a>
   </div>
 </article>"""
 
@@ -226,11 +237,15 @@ def build() -> None:
     for _k, slug, _label, _icon in SECTIONS:
         (SITE / slug).mkdir()
 
-    # symlink assets into site for local preview
+    # Local preview: symlink assets (the Pages workflow copies them into the artifact).
     assets_link = SITE / "assets"
     if assets_link.exists() or assets_link.is_symlink():
-        assets_link.unlink()
+        if assets_link.is_dir() and not assets_link.is_symlink():
+            shutil.rmtree(assets_link)
+        else:
+            assets_link.unlink()
     assets_link.symlink_to(Path("..") / "assets")
+    (SITE / ".nojekyll").write_text("", encoding="utf-8")
 
     counts = Counter(w["section"] for w in works)
     live = sum(1 for w in works if w["live"])
@@ -248,7 +263,7 @@ def build() -> None:
     for key, slug, label, icon in SECTIONS:
         n = counts.get(key, 0)
         cat_blocks.append(
-            f'<a class="cat" href="{slug}/index.html"><span>{icon}</span><b>{esc(label)}</b><em>{n}</em></a>'
+            f'<a class="cat" href="{esc(site_href(slug + "/index.html"))}"><span>{icon}</span><b>{esc(label)}</b><em>{n}</em></a>'
         )
 
     home_body = f"""
@@ -294,7 +309,7 @@ def build() -> None:
         subset.sort(key=lambda x: x["likes"], reverse=True)
         body = f"""
     <section class="page-head">
-      <p class="eyebrow"><a href="../index.html">首页</a> / {esc(label)}</p>
+      <p class="eyebrow"><a href="{esc(site_href("index.html", 1))}">首页</a> / {esc(label)}</p>
       <h1>{icon} {esc(label)}</h1>
       <p class="intro">共 {len(subset)} 条。标题可跳转到原作；下方简介为纯文本，不含链接。</p>
       <label class="search-wrap">
@@ -389,7 +404,7 @@ def build() -> None:
 
         body = f"""
     <section class="page-head work-head">
-      <p class="eyebrow"><a href="../../index.html">首页</a> / <a href="../../{w['section_slug']}/index.html">{esc(w["section_label"])}</a></p>
+      <p class="eyebrow"><a href="{esc(site_href("index.html", 2))}">首页</a> / <a href="{esc(site_href(w["section_slug"] + "/index.html", 2))}">{esc(w["section_label"])}</a></p>
       {title_line}
       {en_line}
       <div class="meta large">
@@ -402,7 +417,7 @@ def build() -> None:
     </section>
     <div class="work-layout">
       <figure class="preview">
-        <img src="../../{esc(w["preview"])}" alt="{esc(w["title"])} 预览">
+        <img src="{esc(site_href(w["preview"], 2))}" alt="{esc(w["title"])} 预览">
       </figure>
       {desc_block}
       <section class="panel notice">
@@ -429,7 +444,7 @@ def build() -> None:
     # About
     about_body = f"""
     <section class="page-head">
-      <p class="eyebrow"><a href="index.html">首页</a> / 关于</p>
+      <p class="eyebrow"><a href="{esc(site_href("index.html"))}">首页</a> / 关于</p>
       <h1>关于 {SITE_NAME}</h1>
       <p class="intro">{esc(SITE_INTRO)}</p>
     </section>
@@ -444,8 +459,11 @@ def build() -> None:
       </ul>
       <h2>数据与许可</h2>
       <p>条目数据来自社区公开的 CC0 索引。列表结构本身可自由使用；各作品版权仍归原作者。作者若希望下架预览或条目，可通过本仓库 Issue 说明。</p>
+      <h2>线上预览</h2>
+      <p>站点发布在 GitHub Pages 默认地址，未绑定自定义域名：</p>
+      <p><a href="{esc(PAGES_URL)}">{esc(PAGES_URL)}</a></p>
       <h2>本地预览</h2>
-      <p>在仓库根目录执行下方命令后，用浏览器打开提示的地址即可（当前未启用 GitHub Pages，也未绑定域名）。</p>
+      <p>在仓库根目录执行下方命令后，用浏览器打开提示的地址即可。</p>
       <pre>python3 scripts/build_site.py
 cd site &amp;&amp; python3 -m http.server 8765</pre>
     </section>

@@ -205,7 +205,7 @@ def build() -> None:
 
 目前收录 **{len(works)}** 条：其中 **{live}** 个可在浏览器打开，**{video_only}** 个为视频演示，来自 **{authors}** 位作者。分类包括游戏 {counts.get('游戏', 0)}、3D 场景 {counts.get('3D 场景', 0)}、网页与工具 {counts.get('网页与工具', 0)}、动画与短片 {counts.get('视频与动画（附源码）', 0)}、仅视频 {video_only}。工作名「幻作库」可随时更换，界面与本说明默认中文。
 
-本仓库只做索引和低清预览，不托管作品本体，也不出售或转售提示词。未启用 GitHub Pages，也未绑定域名。想在本地查看带搜索的静态站，可先看下方「关于本仓库」。
+本仓库只做索引和低清预览，不托管作品本体，也不出售或转售提示词。线上预览使用 GitHub Pages 默认地址，没有绑定自定义域名。本地预览方法见下方「关于本仓库」。
 
 ## 📑 目录
 
@@ -224,6 +224,12 @@ def build() -> None:
 {''.join(category_blocks)}
 ## 关于本仓库
 
+### 线上预览
+
+站点发布在 GitHub Pages 默认地址，未绑定自定义域名：
+
+https://xianyu110.github.io/awesome-fable-5.2/
+
 ### 本地预览
 
 在仓库根目录执行：
@@ -233,7 +239,7 @@ python3 scripts/build_site.py
 cd site && python3 -m http.server 8765
 ```
 
-然后在浏览器打开 `http://127.0.0.1:8765/`。静态站包含中文首页、分类、搜索和每个作品的详情页。重新生成本 README 可执行 `python3 scripts/build_readme.py`。
+然后在浏览器打开 `http://127.0.0.1:8765/`。静态站包含中文首页、分类、搜索和每个作品的详情页。重新生成本 README 可执行 `python3 scripts/build_readme.py`。发布到 GitHub Pages 时，构建会带上项目子路径前缀。
 
 ### 仓库里有什么
 
