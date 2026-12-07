@@ -9515,23 +9515,5 @@
     "duration_s": 21.625
    }
   ]
- },
- {
-  "id": 466,
-  "section": "网页与工具",
-  "title": "Skilloop — tasteful recipes for agent deliverables",
-  "title_zh": "Skilloop 给 Agent 装上好用的 Skill",
-  "description": "A catalog of agent skills for launch videos, slide decks and landing pages. Preview real outputs, then install in one command for Claude Code, Codex or Cursor. Many skills are free and open source; Pro is a separately paid aesthetic library. This is a related tool, not a single work made with Fable 5.2.",
-  "description_zh": "面向 Agent 的技能配方目录，用来交付发布视频、演示文稿和落地页：先看真实产出预览，再一条命令装进 Claude Code、Codex 或 Cursor。大量开源 Skill 可免费使用，另有持续更新的付费原创审美库。这是相关工具站，不是用 Fable 5.2 做成的单条作品。",
-  "added": "2026-12-07",
-  "author": "xianyu110",
-  "url": "https://skilloop.dev/zh",
-  "extra_links": [
-   "仓库 https://github.com/xianyu110/skillhub"
-  ],
-  "post": "",
-  "likes": 0,
-  "preview": "assets/gifs/466.gif",
-  "videos": []
  }
 ]

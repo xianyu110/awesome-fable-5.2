@@ -230,6 +230,8 @@ def build() -> None:
 
 https://xianyu110.github.io/awesome-fable-5.2/
 
+更多 Fable 5.2 作品与同款 Skill：[Skilloop](https://skilloop.dev/zh/ai-video/fable-5-2)
+
 ### 本地预览
 
 在仓库根目录执行：
