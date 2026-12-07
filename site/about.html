@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>关于 — 幻作库</title>
+  <meta name="description" content="幻作库是一份非官方的第三方中文目录，收录社区用 Claude Fable 5.2 做出的浏览器游戏、3D 场景、网页工具与演示。作品与预览均归原作者所有；本站与 Anthropic、Claude、Fable 及任何官方产品均无关联。">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">幻</span>
+        <span class="brand-text">
+          <strong>幻作库</strong>
+          <small>非官方 · 第三方目录</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="games/index.html">🎮 游戏</a>
+      <a href="3d/index.html">🌍 3D 场景</a>
+      <a href="tools/index.html">🧰 网页与工具</a>
+      <a href="animation/index.html">🎬 动画与短片</a>
+      <a href="video/index.html">📺 仅视频</a>
+      <a href="about.html" class="active">关于</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+
+    <section class="page-head">
+      <p class="eyebrow"><a href="index.html">首页</a> / 关于</p>
+      <h1>关于 幻作库</h1>
+      <p class="intro">幻作库是一份非官方的第三方中文目录，收录社区用 Claude Fable 5.2 做出的浏览器游戏、3D 场景、网页工具与演示。作品与预览均归原作者所有；本站与 Anthropic、Claude、Fable 及任何官方产品均无关联。</p>
+    </section>
+    <section class="panel prose">
+      <h2>我们做什么</h2>
+      <p>整理并展示社区已经公开发布、可在浏览器打开或观看的 Fable 5.2 作品，提供中文分类、搜索与详情页，方便中文用户浏览。</p>
+      <h2>我们不做什么</h2>
+      <ul>
+        <li>不冒充 Anthropic、Claude 或 Fable 官方</li>
+        <li>不出售或转售提示词包</li>
+        <li>不托管原作本体，只保留低分辨率预览并链回作者发布页</li>
+      </ul>
+      <h2>数据与许可</h2>
+      <p>条目数据来自社区公开的 CC0 索引。列表结构本身可自由使用；各作品版权仍归原作者。作者若希望下架预览或条目，可通过本仓库 Issue 说明。</p>
+      <h2>本地预览</h2>
+      <p>在仓库根目录执行下方命令后，用浏览器打开提示的地址即可（当前未启用 GitHub Pages，也未绑定域名）。</p>
+      <pre>python3 scripts/build_site.py
+cd site &amp;&amp; python3 -m http.server 8765</pre>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>幻作库是非官方第三方中文目录，与 Anthropic、Claude、Fable 无关联。作品与预览版权归原作者。</p>
+      <p>数据来源于社区公开索引（CC0）。本仓库未启用线上发布。</p>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

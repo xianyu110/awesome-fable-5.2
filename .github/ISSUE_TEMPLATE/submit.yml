@@ -1,34 +1,30 @@
-name: Submit a work · 投稿作品
-description: Something built with Claude Fable 5.2 that opens in a browser
-title: "[Submit] "
-labels: ["submission"]
+name: 提交作品
+description: 向幻作库提交一条 Fable 5.2 作品
+title: "[提交] "
 body:
   - type: input
     id: url
     attributes:
-      label: Work link · 作品链接
-      description: Must open directly in a browser (game, 3D scene, web page, tool, or a repo with the source).
-      placeholder: https://
+      label: 作品链接
+      description: 可在浏览器打开的地址（仅视频可留空）
     validations:
-      required: true
+      required: false
   - type: input
     id: post
     attributes:
-      label: Original post · 原帖链接
-      description: The post on X (or elsewhere) where the creator says it was made with Fable 5.2.
-      placeholder: https://x.com/...
+      label: 原帖链接
     validations:
       required: true
   - type: input
-    id: creator
+    id: author
     attributes:
-      label: Creator · 作者
-      placeholder: "@handle"
+      label: 作者账号
     validations:
       required: true
   - type: textarea
-    id: what
+    id: summary
     attributes:
-      label: One sentence on what it is · 一句话说明
+      label: 简介（纯文本，不要放链接）
+      description: 一句话说明作品是什么；请不要在简介里粘贴网址
     validations:
       required: true

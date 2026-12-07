@@ -1,25 +1,18 @@
-# Contributing
+# 投稿说明
 
-Thanks for helping! Add one work per pull request, or open an issue if you'd rather not edit files.
+欢迎补充遗漏的 Fable 5.2 作品。一次建议只提一条。
 
-**What qualifies**
+## 收录标准
 
-- It was made with Claude Fable 5.2 (the creator says so in the post).
-- The work link opens directly in a browser: a game, 3D scene, web page, tool, or a repo with the source.
-- Video-only posts are welcome in the *Video-only Demos* section if they are original work.
-- No reshares of an existing entry, no "now available on our platform" announcements.
+- 作者本人说明作品使用 Claude Fable 5.2 制作
+- 能在浏览器直接打开（游戏、3D、网页、工具），或提供可核验的源码仓库；仅有演示视频的可归入「仅视频」
+- 不要重复已有条目，不要投放广告或「迁移到某平台」类宣传
 
-**What to include**
+## 请提供
 
-- Work link
-- Link to the original post on X (or elsewhere)
-- Creator handle
-- One sentence on what it is (English; Chinese welcome too)
+- 作品链接（如有）
+- 原帖链接
+- 作者账号
+- 一句话简介（中文优先；简介里请不要放链接或网址，标题与链接字段分开填写）
 
-Entries are added to `data/works.json` and both READMEs are regenerated from it.
-
----
-
-# 投稿
-
-一次 PR 加一个作品；不想改文件就开 Issue。要求：作者说明是用 Fable 5.2 做的、链接能直接打开；附上作品链接、原帖链接、作者账号和一句话说明。
+条目写入 `data/works.json` 后，执行 `python3 scripts/build_site.py` 重新生成站点。

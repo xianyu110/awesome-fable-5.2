@@ -1,18 +1,16 @@
-name: Remove or fix an entry · 撤下或修正条目
-description: For creators who want a preview or entry removed, or a credit corrected
-title: "[Fix] "
-labels: ["fix"]
+name: 申请下架
+description: 作者申请移除预览或条目
+title: "[下架] "
 body:
   - type: input
-    id: entry
+    id: work
     attributes:
-      label: Entry · 条目
-      description: Title or link of the entry.
+      label: 作品标题或条目 ID
     validations:
       required: true
   - type: textarea
-    id: what
+    id: reason
     attributes:
-      label: What should change · 需要怎么改
+      label: 说明
     validations:
       required: true
